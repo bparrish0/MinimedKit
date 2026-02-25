@@ -239,30 +239,30 @@ public class MinimedPumpManager: RileyLinkPumpManager {
         }
     }
     
-    public var rileyLinkBatteryAlertLevel: Int? {
+    public var rileyLinkVoltageAlertLevel: Float? {
         get {
-            return state.rileyLinkBatteryAlertLevel
+            return state.rileyLinkVoltageAlertLevel
         }
         set {
             setState { state in
-                state.rileyLinkBatteryAlertLevel = newValue
+                state.rileyLinkVoltageAlertLevel = newValue
             }
         }
     }
-    
-    public override func device(_ device: RileyLinkDevice, didUpdateBattery level: Int) {
+
+    public override func device(_ device: RileyLinkDevice, didUpdateVoltage voltage: Float) {
         let repeatInterval: TimeInterval = .hours(1)
-        
-        if let alertLevel = state.rileyLinkBatteryAlertLevel,
-           level <= alertLevel,
-           state.lastRileyLinkBatteryAlertDate.addingTimeInterval(repeatInterval) < dateGenerator()
+
+        if let alertLevel = state.rileyLinkVoltageAlertLevel,
+           voltage <= alertLevel,
+           state.lastRileyLinkVoltageAlertDate.addingTimeInterval(repeatInterval) < dateGenerator()
         {
             self.setState { state in
-                state.lastRileyLinkBatteryAlertDate = dateGenerator()
+                state.lastRileyLinkVoltageAlertDate = dateGenerator()
             }
             self.pumpDelegate.notify { delegate in
                 let identifier = Alert.Identifier(managerIdentifier: self.pluginIdentifier, alertIdentifier: "lowRLBattery")
-                let alertBody = String(format: LocalizedString("\"%1$@\" has a low battery", comment: "Format string for low battery alert body for RileyLink. (1: device name)"), device.name ?? "unnamed")
+                let alertBody = String(format: LocalizedString("\"%1$@\" has low battery (%2$.1fV)", comment: "Format string for low battery alert body for RileyLink. (1: device name) (2: voltage)"), device.name ?? "unnamed", voltage)
                 let content = Alert.Content(title: LocalizedString("Low RileyLink Battery", comment: "Title for RileyLink low battery alert"), body: alertBody, acknowledgeActionButtonLabel: LocalizedString("OK", comment: "Acknowledge button label for RileyLink low battery alert"))
                 delegate?.issueAlert(Alert(identifier: identifier, foregroundContent: content, backgroundContent: content, trigger: .immediate))
             }

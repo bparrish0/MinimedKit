@@ -126,9 +126,9 @@ class MinimedUICoordinator: UINavigationController, PumpManagerOnboarding, Compl
                 if let self = self {
                     let vc = RileyLinkDeviceTableViewController(
                         device: device,
-                        batteryAlertLevel: self.pumpManager.rileyLinkBatteryAlertLevel,
-                        batteryAlertLevelChanged: { [weak self] value in
-                            self?.pumpManager.rileyLinkBatteryAlertLevel = value
+                        voltageAlertLevel: self.pumpManager.rileyLinkVoltageAlertLevel,
+                        voltageAlertLevelChanged: { [weak self] value in
+                            self?.pumpManager.rileyLinkVoltageAlertLevel = value
                         }
                     )
                     self.show(vc, sender: self)
