@@ -116,9 +116,9 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
     
     public var insulinType: InsulinType?
     
-    public var rileyLinkBatteryAlertLevel: Int?
-    
-    public var lastRileyLinkBatteryAlertDate: Date = .distantPast
+    public var rileyLinkVoltageAlertLevel: Float?
+
+    public var lastRileyLinkVoltageAlertDate: Date = .distantPast
 
     public var basalSchedule: BasalSchedule
     
@@ -248,8 +248,8 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
             insulinType = InsulinType(rawValue: rawInsulinType)
         }
         
-        rileyLinkBatteryAlertLevel = rawValue["rileyLinkBatteryAlertLevel"] as? Int
-        lastRileyLinkBatteryAlertDate = rawValue["lastRileyLinkBatteryAlertDate"] as? Date ?? Date.distantPast
+        rileyLinkVoltageAlertLevel = rawValue["rileyLinkVoltageAlertLevel"] as? Float
+        lastRileyLinkVoltageAlertDate = rawValue["lastRileyLinkVoltageAlertDate"] as? Date ?? Date.distantPast
 
         if let rawBasalSchedule = rawValue["basalSchedule"] as? BasalSchedule.RawValue, let basalSchedule = BasalSchedule(rawValue: rawBasalSchedule) {
             self.basalSchedule = basalSchedule
@@ -284,8 +284,8 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
         value["unfinalizedTempBasal"] = unfinalizedTempBasal?.rawValue
         value["lastReconciliation"] = lastReconciliation
         value["insulinType"] = insulinType?.rawValue
-        value["rileyLinkBatteryAlertLevel"] = rileyLinkBatteryAlertLevel
-        value["lastRileyLinkBatteryAlertDate"] = lastRileyLinkBatteryAlertDate
+        value["rileyLinkVoltageAlertLevel"] = rileyLinkVoltageAlertLevel
+        value["lastRileyLinkVoltageAlertDate"] = lastRileyLinkVoltageAlertDate
         value["basalSchedule"] = basalSchedule.rawValue
 
         return value
@@ -323,8 +323,8 @@ extension MinimedPumpManagerState: CustomDebugStringConvertible {
             "recentlyReconciledEvents: \(reconciliationMappings.values.map { "\($0.eventRaw.hexadecimalString) -> \($0.uuid)" })",
             "lastReconciliation: \(String(describing: lastReconciliation))",
             "insulinType: \(String(describing: insulinType))",
-            "rileyLinkBatteryAlertLevel: \(String(describing: rileyLinkBatteryAlertLevel))",
-            "lastRileyLinkBatteryAlertDate \(String(describing: lastRileyLinkBatteryAlertDate))",
+            "rileyLinkVoltageAlertLevel: \(String(describing: rileyLinkVoltageAlertLevel))",
+            "lastRileyLinkVoltageAlertDate \(String(describing: lastRileyLinkVoltageAlertDate))",
             String(reflecting: rileyLinkConnectionState),
         ].joined(separator: "\n")
     }
