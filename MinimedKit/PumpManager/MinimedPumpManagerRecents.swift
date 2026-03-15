@@ -26,7 +26,7 @@ public struct MinimedPumpManagerRecents: Equatable {
     
     var lastContinuousReservoir: Date = .distantPast
 
-    var latestPumpStatus: PumpStatus? = nil
+    public var latestPumpStatus: PumpStatus? = nil
 
     var latestPumpStatusFromMySentry: MySentryPumpStatusMessageBody? = nil {
         didSet {

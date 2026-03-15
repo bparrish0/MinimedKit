@@ -156,6 +156,15 @@ struct MinimedPumpSettingsView: View {
                     }
                 }
                 HStack {
+                    Text(LocalizedString("Pump Battery Voltage", comment: "Text for medtronic pump battery voltage")).foregroundColor(Color.primary)
+                    Spacer()
+                    if let volts = viewModel.pumpManager.recents.latestPumpStatus?.batteryVolts {
+                        Text(String(format: "%.2f V", volts.value))
+                    } else {
+                        Text(String(LocalizedString("unknown", comment: "Text to indicate battery voltage is unknown")))
+                    }
+                }
+                HStack {
                     Text(LocalizedString("Pump Time", comment: "The title of the command to change pump time zone"))
                     Spacer()
                     if viewModel.isClockOffset {
