@@ -85,6 +85,15 @@ struct MinimedPumpSettingsView: View {
                     }
                 }
 
+                HStack {
+                    Text(LocalizedString("Battery Lifetime (days)", comment: "Text for medtronic pump expected battery lifetime")).foregroundColor(Color.primary)
+                    Spacer()
+                    TextField("14.00", value: $viewModel.batteryLifetimeDays, format: .number.precision(.fractionLength(2)))
+                        .keyboardType(.decimalPad)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 80)
+                }
+
                 NavigationLink(destination: DataSourceSelectionView(batteryType: $viewModel.preferredDataSource)) {
                     HStack {
                         Text(LocalizedString("Preferred Data Source", comment: "Text for medtronic pump preferred data source")).foregroundColor(Color.primary)

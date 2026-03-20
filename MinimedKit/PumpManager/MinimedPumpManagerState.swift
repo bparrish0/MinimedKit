@@ -51,6 +51,8 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
 
     public var batteryChemistry: BatteryChemistryType = .alkaline
 
+    public var batteryLifetimeDays: Double = 14.0
+
     public var batteryPercentage: Double?
 
     public var suspendState: SuspendState
@@ -185,6 +187,7 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
         self.useMySentry = useMySentry
         self.pumpID = pumpID
         self.batteryChemistry = batteryChemistry
+        self.batteryLifetimeDays = rawValue["batteryLifetimeDays"] as? Double ?? 14.0
         self.preferredInsulinDataSource = insulinDataSource
         self.pumpColor = pumpColor
         self.pumpModel = pumpModel
@@ -262,6 +265,7 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
         var value: [String : Any] = [
             "isOnboarded": isOnboarded,
             "batteryChemistry": batteryChemistry.rawValue,
+            "batteryLifetimeDays": batteryLifetimeDays,
             "insulinDataSource": preferredInsulinDataSource.rawValue,
             "pumpColor": pumpColor.rawValue,
             "pumpID": pumpID,

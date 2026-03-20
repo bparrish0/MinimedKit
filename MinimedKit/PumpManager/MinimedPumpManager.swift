@@ -874,6 +874,18 @@ extension MinimedPumpManager {
         }
     }
 
+    /// The expected pump battery lifetime in days
+    public var batteryLifetimeDays: Double {
+        get {
+            return state.batteryLifetimeDays
+        }
+        set {
+            setState { (state) in
+                state.batteryLifetimeDays = newValue
+            }
+        }
+    }
+
     /// The pump battery chemistry, for voltage -> percentage calculation
     public var batteryChemistry: BatteryChemistryType {
         get {
