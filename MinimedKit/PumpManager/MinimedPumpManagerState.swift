@@ -51,7 +51,9 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
 
     public var batteryChemistry: BatteryChemistryType = .alkaline
 
-    public var batteryLifetimeDays: Double = 14.0
+    public var batteryLifetimeDays: Double = 14.83
+
+    public var batteryInsertionDate: Date?
 
     public var batteryPercentage: Double?
 
@@ -187,7 +189,8 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
         self.useMySentry = useMySentry
         self.pumpID = pumpID
         self.batteryChemistry = batteryChemistry
-        self.batteryLifetimeDays = rawValue["batteryLifetimeDays"] as? Double ?? 14.0
+        self.batteryLifetimeDays = rawValue["batteryLifetimeDays"] as? Double ?? 14.83
+        self.batteryInsertionDate = rawValue["batteryInsertionDate"] as? Date
         self.preferredInsulinDataSource = insulinDataSource
         self.pumpColor = pumpColor
         self.pumpModel = pumpModel
@@ -281,6 +284,7 @@ public struct MinimedPumpManagerState: RawRepresentable, Equatable {
 
         value["useMySentry"] = useMySentry
         value["batteryPercentage"] = batteryPercentage
+        value["batteryInsertionDate"] = batteryInsertionDate
         value["lastReservoirReading"] = lastReservoirReading?.rawValue
         value["lastValidFrequency"] = lastValidFrequency?.converted(to: .megahertz).value
         value["rileyLinkConnectionManagerState"] = rileyLinkConnectionState?.rawValue

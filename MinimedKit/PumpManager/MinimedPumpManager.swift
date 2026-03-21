@@ -145,7 +145,17 @@ public class MinimedPumpManager: RileyLinkPumpManager {
                     newBatteryPercentage = nil
                 }
 
+                // Detect new battery insertion: voltage was < 1.5V, now > 1.55V
+                let oldVolts = oldValue.latestPumpStatus?.batteryVolts.converted(to: .volts).value
+                let newVolts = newValue.latestPumpStatus?.batteryVolts.converted(to: .volts).value
+                let newBatteryDetected = oldVolts != nil && newVolts != nil
+                    && oldVolts! < 1.5 && newVolts! > 1.55
+
                 self.setState({ (state) in
+                    if newBatteryDetected {
+                        state.batteryInsertionDate = Date()
+                    }
+
                     if oldBatteryPercentage != newBatteryPercentage {
                         state.batteryPercentage = newBatteryPercentage
                         checkPumpBattery(oldBatteryPercentage: oldBatteryPercentage, newBatteryPercentage: newBatteryPercentage)
@@ -884,6 +894,24 @@ extension MinimedPumpManager {
                 state.batteryLifetimeDays = newValue
             }
         }
+    }
+
+    /// The date the current pump battery was inserted
+    public var batteryInsertionDate: Date? {
+        get {
+            return state.batteryInsertionDate
+        }
+        set {
+            setState { (state) in
+                state.batteryInsertionDate = newValue
+            }
+        }
+    }
+
+    /// The date the current pump battery is expected to expire
+    public var batteryExpirationDate: Date? {
+        guard let insertion = state.batteryInsertionDate else { return nil }
+        return insertion.addingTimeInterval(state.batteryLifetimeDays * 86400)
     }
 
     /// The pump battery chemistry, for voltage -> percentage calculation

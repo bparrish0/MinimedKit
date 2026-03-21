@@ -88,7 +88,7 @@ struct MinimedPumpSettingsView: View {
                 HStack {
                     Text(LocalizedString("Battery Lifetime (days)", comment: "Text for medtronic pump expected battery lifetime")).foregroundColor(Color.primary)
                     Spacer()
-                    TextField("14.00", value: $viewModel.batteryLifetimeDays, format: .number.precision(.fractionLength(2)))
+                    TextField("14.83", value: $viewModel.batteryLifetimeDays, format: .number.precision(.fractionLength(2)))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 80)
