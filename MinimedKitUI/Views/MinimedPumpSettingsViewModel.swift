@@ -67,6 +67,12 @@ class MinimedPumpSettingsViewModel: ObservableObject {
         }
     }
 
+    @Published var batteryInsertionDate: Date {
+        didSet {
+            pumpManager.batteryInsertionDate = batteryInsertionDate
+        }
+    }
+
     @Published var batteryLifetimeDays: Double {
         didSet {
             pumpManager.batteryLifetimeDays = batteryLifetimeDays
@@ -112,6 +118,7 @@ class MinimedPumpSettingsViewModel: ObservableObject {
         self.basalDeliveryState = pumpManager.status.basalDeliveryState
         self.reservoirReading = pumpManager.state.lastReservoirReading
         self.batteryChemistryType = pumpManager.batteryChemistry
+        self.batteryInsertionDate = pumpManager.batteryInsertionDate ?? Date()
         self.batteryLifetimeDays = pumpManager.batteryLifetimeDays
         self.preferredDataSource = pumpManager.preferredInsulinDataSource
         self.mySentryConfig = pumpManager.useMySentry ? .useMySentry : .doNotUseMySentry
@@ -264,6 +271,7 @@ extension MinimedPumpSettingsViewModel: MinimedPumpManagerStateObserver {
     func didUpdatePumpManagerState(_ state: MinimedKit.MinimedPumpManagerState) {
         reservoirReading = state.lastReservoirReading
         batteryChemistryType = state.batteryChemistry
+        batteryInsertionDate = state.batteryInsertionDate ?? Date()
         batteryLifetimeDays = state.batteryLifetimeDays
         preferredDataSource = state.preferredInsulinDataSource
         mySentryConfig = state.useMySentry ? .useMySentry : .doNotUseMySentry

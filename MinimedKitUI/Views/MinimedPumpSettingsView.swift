@@ -85,6 +85,13 @@ struct MinimedPumpSettingsView: View {
                     }
                 }
 
+                DatePicker(
+                    LocalizedString("Battery Replaced", comment: "Text for medtronic pump battery replacement date"),
+                    selection: $viewModel.batteryInsertionDate,
+                    in: ...Date(),
+                    displayedComponents: [.date, .hourAndMinute]
+                )
+
                 HStack {
                     Text(LocalizedString("Battery Lifetime (days)", comment: "Text for medtronic pump expected battery lifetime")).foregroundColor(Color.primary)
                     Spacer()
