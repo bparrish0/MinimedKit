@@ -154,6 +154,10 @@ public class MinimedPumpManager: RileyLinkPumpManager {
                 self.setState({ (state) in
                     if newBatteryDetected {
                         state.batteryInsertionDate = Date()
+                    } else if state.batteryInsertionDate == nil, let pct = newBatteryPercentage {
+                        // Estimate insertion date from current percentage
+                        let elapsed = (1.0 - pct) * state.batteryLifetimeDays * 86400
+                        state.batteryInsertionDate = Date().addingTimeInterval(-elapsed)
                     }
 
                     if oldBatteryPercentage != newBatteryPercentage {
