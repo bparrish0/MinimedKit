@@ -916,6 +916,13 @@ extension MinimedPumpManager {
         return insertion.addingTimeInterval(state.batteryLifetimeDays * 86400)
     }
 
+    /// The most recent raw battery voltage reported by the pump, in volts.
+    /// (A fresh Medtronic AA reads ~1.5V; replacement is detected here when voltage
+    /// jumps from <1.5V to >1.55V.)
+    public var batteryVoltage: Double? {
+        return recents.latestPumpStatus?.batteryVolts.converted(to: .volts).value
+    }
+
     /// The pump battery chemistry, for voltage -> percentage calculation
     public var batteryChemistry: BatteryChemistryType {
         get {
