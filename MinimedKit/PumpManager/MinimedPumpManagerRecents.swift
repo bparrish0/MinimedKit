@@ -26,7 +26,18 @@ public struct MinimedPumpManagerRecents: Equatable {
     
     var lastContinuousReservoir: Date = .distantPast
 
-    public var latestPumpStatus: PumpStatus? = nil
+    public var latestPumpStatus: PumpStatus? = nil {
+        didSet {
+            if latestPumpStatus != nil {
+                latestPumpStatusDate = Date()
+            }
+        }
+    }
+
+    /// When `latestPumpStatus` was last refreshed by an actual pump read. Lets callers tell a
+    /// fresh reading apart from the cached value re-surfacing while the pump is unreachable
+    /// (e.g. a dead battery).
+    public var latestPumpStatusDate: Date? = nil
 
     var latestPumpStatusFromMySentry: MySentryPumpStatusMessageBody? = nil {
         didSet {

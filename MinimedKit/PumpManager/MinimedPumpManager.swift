@@ -923,6 +923,14 @@ extension MinimedPumpManager {
         return recents.latestPumpStatus?.batteryVolts.converted(to: .volts).value
     }
 
+    /// When `batteryVoltage` was actually read from the pump. While the pump is unreachable
+    /// (e.g. its battery died) the cached voltage keeps being surfaced on every status
+    /// update, so consumers tracking discharge over time should timestamp readings with this
+    /// date rather than the delivery time.
+    public var batteryVoltageDate: Date? {
+        return recents.latestPumpStatusDate
+    }
+
     /// The pump battery chemistry, for voltage -> percentage calculation
     public var batteryChemistry: BatteryChemistryType {
         get {
